@@ -1,4 +1,4 @@
-FROM tomcat:9.0-jdk11-openjdk
+FROM tomcat:10.1-jre21-temurin-jammy
 WORKDIR /usr/tomcat/webapps
 COPY target/*.war ./app.war
 EXPOSE 8080
