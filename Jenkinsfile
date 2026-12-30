@@ -1,14 +1,18 @@
 pipeline {
     agent { label 'slave_node' }
     stages {
-        stage ('checkout stage') {
+        stage ('Build the docker image') {
             steps {
-                git branch: 'main', url: 'https://github.com/Narasimha88-bot/Practice_Demo.git'
+                script {
+                    sh 'docker build -t demo-webapp:1.0 .'
+                }
             }
         }
-        stage ('package the code'){
+        stage ('Run the docker image') {
             steps {
-                sh 'mvn clean package'
+                script {
+                    sh 'docker run -d -p 8084:8080 demo-webapp:1.0'
+                }
             }
         }
 
