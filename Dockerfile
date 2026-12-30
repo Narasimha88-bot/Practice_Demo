@@ -9,8 +9,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Stage 2: Deploy to Tomcat
-FROM tomcat:10.1.27-jdk21-temurin-focal
-
+FROM tomcat:10.1-jre21-temurin-jammy
 COPY --from=build /APP/target/*.war /usr/local/tomcat/webapps/app.war
 
 EXPOSE 8080
