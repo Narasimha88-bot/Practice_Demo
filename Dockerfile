@@ -1,5 +1,5 @@
 # Stage 1: Build the application
-FROM maven:3.9.6-eclipse-temurin-17-alpine AS build
+FROM maven:3.9.6-eclipse-temurin-21-alpine AS build
 
 WORKDIR /APP
 
@@ -9,7 +9,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Stage 2: Deploy to Tomcat
-FROM tomcat:10.1.27-jdk17-temurin-focal
+FROM tomcat:10.1.27-jdk21-temurin-focal
 
 COPY --from=build /APP/target/*.war /usr/local/tomcat/webapps/app.war
 
